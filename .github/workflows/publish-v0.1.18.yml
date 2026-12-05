@@ -1,0 +1,40 @@
+name: Publish LiteBeaverGenAI v0.1.18
+
+on:
+  push:
+    branches: [release-v0.1.18]
+    paths: ['.github/workflows/publish-v0.1.18.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Package and publish the verified source commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q source
+          git -C source fetch --depth=1 https://github.com/neilgee/litebeavergenai.git 109deb963a1d82172234ad7ad4eb0497e3c23ccc
+          test "$(git -C source rev-parse FETCH_HEAD)" = '109deb963a1d82172234ad7ad4eb0497e3c23ccc'
+          git -C source archive --format=zip --prefix=litebeavergenai/ FETCH_HEAD litebeavergenai.php updates.php uninstall.php readme.txt assets/editor.js assets/editor.css > litebeavergenai-0.1.18.zip
+          unzip -t litebeavergenai-0.1.18.zip
+          unzip -p litebeavergenai-0.1.18.zip litebeavergenai/litebeavergenai.php | grep -F 'Version: 0.1.18'
+          cat > release-notes.md <<'NOTES'
+          ## WordPress update notifications
+
+          LiteBeaverGenAI now checks published GitHub releases through WordPress's plugin update system. Newer releases with the official plugin ZIP appear under **Dashboard → Updates**.
+
+          Install this release manually once. Download `litebeavergenai-0.1.18.zip`, upload it under **Plugins → Add Plugin → Upload Plugin**, and select **Replace current with uploaded** to keep your settings.
+
+          Image generation, model selection and saved Media Library attachments work as before.
+          NOTES
+          gh release create v0.1.18 litebeavergenai-0.1.18.zip \
+            --repo neilgee/litebeavergenai --target '109deb963a1d82172234ad7ad4eb0497e3c23ccc' \
+            --title 'LiteBeaverGenAI 0.1.18 — WordPress update notifications' \
+            --notes-file release-notes.md
