@@ -1,0 +1,25 @@
+name: Attach unversioned LiteBeaverGenAI ZIP
+
+on:
+  push:
+    branches: [release-v0.1.18]
+    paths: ['.github/workflows/attach-unversioned-zip.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Copy the published ZIP to the stable release filename
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download v0.1.18 --repo neilgee/litebeavergenai \
+            --pattern litebeavergenai-0.1.18.zip --output litebeavergenai.zip
+          unzip -t litebeavergenai.zip
+          gh release upload v0.1.18 litebeavergenai.zip --repo neilgee/litebeavergenai
