@@ -60,6 +60,10 @@ Install the [0.1.18 ZIP or a newer release ZIP](https://github.com/neilgee/liteb
 
 After that, newer published GitHub releases appear under **Dashboard → Updates**. WordPress sends the plugin version to GitHub during update checks. The Gemini API key authenticates Google requests only.
 
+For install scripts, use the [latest ZIP with a stable filename](https://github.com/neilgee/litebeavergenai/releases/latest/download/litebeavergenai.zip).
+
+<!-- Release packaging: attach the same ZIP as litebeavergenai.zip for scripts and litebeavergenai-<version>.zip for the WordPress updater. -->
+
 ## Google billing and data
 
 When you click **Generate**, WordPress sends the prompt and any reference image to Google's Gemini API. The API key stays on the server and authenticates the request. Users who can edit the page and upload media can generate images using the configured Google project.
