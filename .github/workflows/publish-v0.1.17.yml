@@ -1,0 +1,44 @@
+name: Publish LiteBeaverGenAI v0.1.17
+
+on:
+  push:
+    branches: [release-v0.1.17]
+    paths: ['.github/workflows/publish-v0.1.17.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Package and publish the verified source commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q source
+          git -C source fetch --depth=1 https://github.com/neilgee/litebeavergenai.git a2f1205e674eae69df83cf52b611004d78cb25ad
+          test "$(git -C source rev-parse FETCH_HEAD)" = 'a2f1205e674eae69df83cf52b611004d78cb25ad'
+          git -C source archive --format=zip --prefix=litebeavergenai/ FETCH_HEAD \
+            litebeavergenai.php uninstall.php readme.txt assets/editor.js assets/editor.css > litebeavergenai-0.1.17.zip
+          unzip -t litebeavergenai-0.1.17.zip
+          unzip -p litebeavergenai-0.1.17.zip litebeavergenai/litebeavergenai.php | grep -F 'Version: 0.1.17'
+          cat > release-notes.md <<'NOTES'
+          ## What's new
+          
+          - Choose from **Nano Banana 2** (the default), **Nano Banana 2.1**, and **Nano Banana Pro** under **Settings → LiteBeaverGenAI → Image model**.
+          - See estimated Google output pricing for each model before choosing. Nano Banana 2.1 is listed at **US$0.0336 per 1K image output**. Prompt and reference-image inputs are billed separately.
+          
+          Existing installs keep Nano Banana 2 as the default. The same Google AI Studio key is used for each model your project can access.
+          
+          ## Installation
+          
+          Download `litebeavergenai-0.1.17.zip` below. Upload it under **Plugins → Add Plugin → Upload Plugin**. When upgrading, choose **Replace current with uploaded** to keep your API key and settings.
+          NOTES
+          gh release create v0.1.17 litebeavergenai-0.1.17.zip \
+            --repo neilgee/litebeavergenai --target 'a2f1205e674eae69df83cf52b611004d78cb25ad' \
+            --title 'LiteBeaverGenAI 0.1.17 — Gemini image model selection' \
+            --notes-file release-notes.md
