@@ -2,9 +2,10 @@
 /**
  * Plugin Name: LiteBeaverGenAI
  * Description: Generate Gemini images from Beaver Builder photo and background settings, and save them as standard WordPress attachments.
- * Version: 0.1.17
+ * Version: 0.1.18
  * Requires at least: 6.6
  * Requires PHP: 7.4
+ * Update URI: https://github.com/neilgee/litebeavergenai
  * License: GPL-2.0-or-later
  * Text Domain: litebeavergenai
  */
@@ -12,7 +13,7 @@
 defined( 'ABSPATH' ) || exit;
 
 final class LiteBeaverGenAI {
-	const VERSION = '0.1.17';
+	const VERSION = '0.1.18';
 	const KEY_OPTION = 'litebeavergenai_gemini_key';
 	const WEBP_OPTION = 'litebeavergenai_save_webp';
 	const MODEL_OPTION = 'litebeavergenai_image_model';
@@ -472,3 +473,6 @@ final class LiteBeaverGenAI {
 }
 
 LiteBeaverGenAI::init();
+
+require_once __DIR__ . '/updates.php';
+LiteBeaverGenAI_Updates::init( plugin_basename( __FILE__ ) );

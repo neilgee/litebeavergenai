@@ -1,7 +1,7 @@
 === LiteBeaverGenAI ===
 Requires at least: 6.6
 Requires PHP: 7.4
-Stable tag: 0.1.17
+Stable tag: 0.1.18
 License: GPL-2.0-or-later
 
 Generate images from the native Beaver Builder editor and save them in the WordPress Media Library.
@@ -24,12 +24,18 @@ LiteBeaverGenAI uses Beaver Builder and its own Google AI Studio key. Beaver Bui
 
 The editor integration depends on Beaver Builder's rendered field markup. Verify it on a staging site before deploying it to other sites.
 
+== Updates ==
+Install 0.1.18 or later manually once. WordPress then checks GitHub for published LiteBeaverGenAI releases and lists newer versions under Dashboard > Updates. GitHub receives the update request and plugin version. The Gemini API key is used only for Google requests.
+
 == External service ==
 When you click Generate, WordPress sends your prompt and, for an edit, the selected reference image to Google's Gemini API. The API key authenticates the request. Reference images must be within this site's local WordPress uploads directory. Saving a preview to the Media Library is handled by WordPress.
 
 See the [Gemini API](https://ai.google.dev/gemini-api), [Gemini API terms](https://ai.google.dev/gemini-api/terms), and [Google Privacy Policy](https://policies.google.com/privacy).
 
 == Changelog ==
+= 0.1.18 =
+* Show verified GitHub release ZIPs in WordPress plugin updates.
+
 = 0.1.17 =
 * Add Nano Banana 2.1 as an optional image model.
 

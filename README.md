@@ -54,6 +54,12 @@ Input charges for prompts and reference images are separate. Access depends on t
 
 Enable **Save generated images as WebP** under **Settings → LiteBeaverGenAI**. It’s off by default and applies to new generated images saved to the Media Library. If conversion fails, the original format is saved. For conversion of regular WordPress uploads, use [LiteWebP](https://github.com/neilgee/litewebp/releases/latest).
 
+## Updates
+
+Install the [0.1.18 ZIP or a newer release ZIP](https://github.com/neilgee/litebeavergenai/releases/latest) manually once. When upgrading in WordPress, select **Replace current with uploaded** to retain your settings.
+
+After that, newer published GitHub releases appear under **Dashboard → Updates**. WordPress sends the plugin version to GitHub during update checks. The Gemini API key authenticates Google requests only.
+
 ## Google billing and data
 
 When you click **Generate**, WordPress sends the prompt and any reference image to Google's Gemini API. The API key stays on the server and authenticates the request. Users who can edit the page and upload media can generate images using the configured Google project.
@@ -70,6 +76,6 @@ Generated images are standard WordPress attachments. Deactivating or deleting Li
 
 ## Version and license
 
-Current source version **0.1.17**. See [the WordPress readme](readme.txt) for the full changelog.
+Current source version **0.1.18**. See [the WordPress readme](readme.txt) for the full changelog.
 
 GPL-2.0-or-later.
