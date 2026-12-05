@@ -38,6 +38,18 @@ Choose an aspect ratio and click **Generate**. To keep variations for later, tic
 
 ![Floating Photo layer palette showing Generate with AI in a row with Multiple Backgrounds selected](docs/screenshots/multiple-backgrounds.png)
 
+## Choose a Gemini model
+
+Go to **Settings → LiteBeaverGenAI → Image model**. The saved choice applies to new generations and edits across the site.
+
+| Model | Estimated output per 1K image |
+| --- | ---: |
+| **Nano Banana 2** (Gemini 3.1 Flash Image, default) | US$0.067 |
+| **Nano Banana 2.1** | US$0.0336 |
+| **Nano Banana Pro** (Gemini 3 Pro Image) | US$0.134 |
+
+Input charges for prompts and reference images are separate. Access depends on the Google project associated with your existing API key. See [Google’s Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing).
+
 ## Save generated images as WebP
 
 Enable **Save generated images as WebP** under **Settings → LiteBeaverGenAI**. It’s off by default and applies to new generated images saved to the Media Library. If conversion fails, the original format is saved. For conversion of regular WordPress uploads, use [LiteWebP](https://github.com/neilgee/litewebp/releases/latest).
@@ -46,7 +58,7 @@ Enable **Save generated images as WebP** under **Settings → LiteBeaverGenAI**.
 
 When you click **Generate**, WordPress sends the prompt and any reference image to Google's Gemini API. The API key stays on the server and authenticates the request. Users who can edit the page and upload media can generate images using the configured Google project.
 
-The plugin requests one 1K image per generation using Gemini 3.1 Flash Image. Google bills generation even if you leave the preview unsaved. Unsaved previews expire after two hours.
+The plugin requests one 1K image per generation using the selected Gemini model. Google bills generation even if you leave the preview unsaved. Unsaved previews expire after two hours.
 
 [Gemini API](https://ai.google.dev/gemini-api) · [Gemini API terms](https://ai.google.dev/gemini-api/terms) · [Google Privacy Policy](https://policies.google.com/privacy)
 
@@ -58,6 +70,6 @@ Generated images are standard WordPress attachments. Deactivating or deleting Li
 
 ## Version and license
 
-Current source version **0.1.14**. See [the WordPress readme](readme.txt) for the full changelog.
+Current source version **0.1.17**. See [the WordPress readme](readme.txt) for the full changelog.
 
 GPL-2.0-or-later.

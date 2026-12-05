@@ -1,7 +1,7 @@
 === LiteBeaverGenAI ===
 Requires at least: 6.6
 Requires PHP: 7.4
-Stable tag: 0.1.14
+Stable tag: 0.1.17
 License: GPL-2.0-or-later
 
 Generate images from the native Beaver Builder editor and save them in the WordPress Media Library.
@@ -19,7 +19,7 @@ LiteBeaverGenAI uses Beaver Builder and its own Google AI Studio key. Beaver Bui
 * Multiple Backgrounds: add or open a Photo layer. Click Media Library, Select Image or Replace to open the picker. Generate with AI uses the photo in the current layer as a reference. Click Save & use image to save the generated photo to the Media Library and apply it directly to the layer. Save the Beaver Builder settings and publish normally.
 * In native photo fields, Generate with AI automatically sends the current Media Library attachment to Google as a reference when the field has an image. Match current image is the default aspect-ratio option for edits. References must be locally stored PNG, JPEG or WebP files up to 8 MB.
 * Unsaved previews are held in the open settings panel and expire after two hours. Generation is billed by Google even if you leave a version unsaved.
-* The key stays on the server. Users who can edit the open page and upload media can generate images using the site's Google project. The plugin uses Gemini 3.1 Flash Image and asks for one 1K image per request.
+* The key stays on the server. Users who can edit the open page and upload media can generate images using the site's Google project. The plugin requests one 1K image at a time. Nano Banana 2 (Gemini 3.1 Flash Image) is the default. Choose Nano Banana 2.1 or Nano Banana Pro (Gemini 3 Pro Image) under Settings > LiteBeaverGenAI if your project has access to it.
 * Generated images are standard WordPress attachments. Deactivating or uninstalling the plugin leaves those attachments and saved Beaver Builder layouts in place. Uninstall removes the stored API key from the current site.
 
 The editor integration depends on Beaver Builder's rendered field markup. Verify it on a staging site before deploying it to other sites.
@@ -30,6 +30,16 @@ When you click Generate, WordPress sends your prompt and, for an edit, the selec
 See the [Gemini API](https://ai.google.dev/gemini-api), [Gemini API terms](https://ai.google.dev/gemini-api/terms), and [Google Privacy Policy](https://policies.google.com/privacy).
 
 == Changelog ==
+= 0.1.17 =
+* Add Nano Banana 2.1 as an optional image model.
+
+= 0.1.16 =
+* Use Google's Nano Banana names in the image model dropdown.
+
+= 0.1.15 =
+* Add a choice between Gemini 3.1 Flash Image and Gemini 3 Pro Image, with Flash as the default.
+* Show estimated 1K output pricing in settings.
+
 = 0.1.14 =
 * Add an optional WebP output setting for newly saved generated images.
 * Link to LiteWebP for regular WordPress uploads.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: LiteBeaverGenAI
  * Description: Generate Gemini images from Beaver Builder photo and background settings, and save them as standard WordPress attachments.
- * Version: 0.1.14
+ * Version: 0.1.17
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -12,14 +12,20 @@
 defined( 'ABSPATH' ) || exit;
 
 final class LiteBeaverGenAI {
-	const VERSION = '0.1.14';
+	const VERSION = '0.1.17';
 	const KEY_OPTION = 'litebeavergenai_gemini_key';
 	const WEBP_OPTION = 'litebeavergenai_save_webp';
+	const MODEL_OPTION = 'litebeavergenai_image_model';
 	const AJAX_ACTION = 'litebeavergenai_generate';
 	const SAVE_ACTION = 'litebeavergenai_save_image';
 	const KEY_MASK = '********';
 	const SETTINGS_PAGE = 'litebeavergenai';
-	const MODEL = 'gemini-3.1-flash-image';
+	const DEFAULT_MODEL = 'gemini-3.1-flash-image';
+	const IMAGE_MODELS = array(
+		'gemini-3.1-flash-image' => 'Nano Banana 2 (default) · US$0.067',
+		'gemini-nano-banana-2.1' => 'Nano Banana 2.1 · US$0.0336',
+		'gemini-3-pro-image'     => 'Nano Banana Pro · US$0.134',
+	);
 	const MAX_IMAGE_BYTES = 8388608;
 	const MAX_IMAGE_DIMENSION = 4096;
 	const IMAGE_EXTENSIONS = array( 'image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp' );
@@ -52,6 +58,11 @@ final class LiteBeaverGenAI {
 		return defined( 'LITEBEAVERGENAI_GEMINI_API_KEY' ) && LITEBEAVERGENAI_GEMINI_API_KEY;
 	}
 
+	private static function model() {
+		$model = get_option( self::MODEL_OPTION, self::DEFAULT_MODEL );
+		return is_string( $model ) && isset( self::IMAGE_MODELS[ $model ] ) ? $model : self::DEFAULT_MODEL;
+	}
+
 	public static function add_settings_page() {
 		add_options_page( 'LiteBeaverGenAI', 'LiteBeaverGenAI', 'manage_options', self::SETTINGS_PAGE, array( __CLASS__, 'settings_page' ) );
 	}
@@ -73,7 +84,7 @@ final class LiteBeaverGenAI {
 			<?php elseif ( 'settings' === $notice ) : ?>
 				<div class="notice notice-success"><p>Settings saved.</p></div>
 			<?php endif; ?>
-			<p>Image generation uses <code><?php echo esc_html( self::MODEL ); ?></code> and is billed through your Google project.</p>
+			<p>Image generation is billed through the Google project associated with your API key.</p>
 			<?php if ( ! class_exists( 'FLBuilderModel' ) ) : ?>
 				<p>Activate Beaver Builder to use image generation in its editor.</p>
 			<?php endif; ?>
@@ -98,6 +109,18 @@ final class LiteBeaverGenAI {
 							</td>
 						</tr>
 					<?php endif; ?>
+					<tr>
+						<th scope="row"><label for="litebeavergenai-model">Image model</label></th>
+						<td>
+							<select id="litebeavergenai-model" name="image_model" aria-describedby="litebeavergenai-model-help">
+								<?php $active_model = self::model(); ?>
+								<?php foreach ( self::IMAGE_MODELS as $model => $label ) : ?>
+									<option value="<?php echo esc_attr( $model ); ?>" <?php selected( $active_model, $model ); ?>><?php echo esc_html( $label ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description" id="litebeavergenai-model-help">Estimated standard output cost per 1K image in USD. Prompt and reference image input costs are additional. <a href="https://ai.google.dev/gemini-api/docs/pricing">Google Gemini API pricing</a></p>
+						</td>
+					</tr>
 					<tr>
 						<th scope="row">Image format</th>
 						<td>
@@ -125,6 +148,10 @@ final class LiteBeaverGenAI {
 		}
 
 		update_option( self::WEBP_OPTION, '1' === self::input( $_POST, 'save_webp' ) ? '1' : '0', false );
+		$model = self::input( $_POST, 'image_model' );
+		if ( isset( self::IMAGE_MODELS[ $model ] ) ) {
+			update_option( self::MODEL_OPTION, $model, false );
+		}
 		$key = self::has_config_key() ? '' : trim( self::input( $_POST, 'gemini_key' ) );
 		$status = 'settings';
 		if ( ! self::has_config_key() && '1' === self::input( $_POST, 'remove_key' ) ) {
@@ -294,7 +321,7 @@ final class LiteBeaverGenAI {
 			$image_config['aspectRatio'] = $ratio;
 		}
 		$response = wp_safe_remote_post(
-			'https://generativelanguage.googleapis.com/v1beta/models/' . self::MODEL . ':generateContent',
+			'https://generativelanguage.googleapis.com/v1beta/models/' . self::model() . ':generateContent',
 			array(
 				'timeout' => 90,
 				'redirection' => 0,
@@ -317,8 +344,8 @@ final class LiteBeaverGenAI {
 			$messages = array(
 				400 => 'Google rejected the image request. Check the API key and project in Google AI Studio.',
 				401 => 'Google did not accept the API key.',
-				403 => 'This key or project lacks access to Gemini image generation. Check Google AI Studio.',
-				404 => 'Google could not find the configured Gemini image model for this project.',
+				403 => 'This key or project lacks access to the selected image model. Check Google AI Studio or select another model in LiteBeaverGenAI settings.',
+				404 => 'Google could not find the selected image model for this project. Check the model in LiteBeaverGenAI settings.',
 				429 => 'Google returned a quota or rate-limit error. Check this key’s project tier and credits in Google AI Studio.',
 			);
 			return new WP_Error( 'gemini_request', $messages[ $status ] ?? sprintf( 'Google returned HTTP %d while generating the image.', $status ) );
