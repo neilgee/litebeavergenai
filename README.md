@@ -1,6 +1,6 @@
 # LiteBeaverGenAI
 
-Generate and edit images with Gemini directly in Beaver Builder. Preview variations, save the ones you want to the WordPress Media Library, and apply an image without leaving the editor.
+Generate and edit images with Gemini directly in Beaver Builder Photo Module and Background Images. Preview variations, save the ones you want to the WordPress Media Library, and apply an image without leaving the editor.
 
 ## Requirements
 
