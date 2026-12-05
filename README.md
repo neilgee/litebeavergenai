@@ -1,0 +1,53 @@
+# LiteBeaverGenAI
+
+Generate and edit images with Gemini directly in Beaver Builder. Preview variations, save the ones you want to the WordPress Media Library, and apply an image without leaving the editor.
+
+## Requirements
+
+- WordPress 6.6 or later
+- PHP 7.4 or later
+- Beaver Builder
+- A Google AI Studio API key from a project with Gemini image generation access
+
+Beaver Builder AI is optional. LiteBeaverGenAI uses its own Google API key.
+
+## Installation
+
+1. In WordPress, go to **Plugins → Add Plugin → Upload Plugin** and upload the LiteBeaverGenAI ZIP. Activate the plugin.
+2. Go to **Settings → LiteBeaverGenAI** and save your Google AI Studio API key. You can also supply the key through the `LITEBEAVERGENAI_GEMINI_API_KEY` constant in `wp-config.php`.
+3. Open the Beaver Builder editor.
+
+## Generate or edit an image
+
+| Where | How to start |
+| --- | --- |
+| Photo module or classic photo background | Open the Media Library photo field and click **Generate with AI**. |
+| Multiple Backgrounds | Open a **Photo** layer, choose **Media Library**, and click **Generate with AI**. |
+
+When the field or layer already contains a Media Library image, the plugin sends it as a reference. Describe what to change. **Match current image** is the default aspect ratio for edits. Reference images must be PNG, JPEG, or WebP, no larger than 8 MB, and stored in the site's WordPress uploads directory.
+
+Choose an aspect ratio and click **Generate**. To keep variations for later, tick **Save to Media Library** on each one you want and click **Save selected**. To save and apply a single result immediately, click **Save & use image**. Save the module or row and publish the page to make the change live.
+
+## Save generated images as WebP
+
+Enable **Save generated images as WebP** under **Settings → LiteBeaverGenAI**. It’s off by default and applies to new generated images saved to the Media Library. If conversion fails, the original format is saved. For conversion of regular WordPress uploads, use [LiteWebP](https://github.com/neilgee/litewebp/releases/latest).
+
+## Google billing and data
+
+When you click **Generate**, WordPress sends the prompt and any reference image to Google's Gemini API. The API key stays on the server and authenticates the request. Users who can edit the page and upload media can generate images using the configured Google project.
+
+The plugin requests one 1K image per generation using Gemini 3.1 Flash Image. Google bills generation even if you leave the preview unsaved. Unsaved previews expire after two hours.
+
+[Gemini API](https://ai.google.dev/gemini-api) · [Gemini API terms](https://ai.google.dev/gemini-api/terms) · [Google Privacy Policy](https://policies.google.com/privacy)
+
+## Compatibility and plugin removal
+
+The editor controls depend on Beaver Builder’s photo fields and picker, so check image selection and applying a generated image on staging after a Beaver Builder update.
+
+Generated images are standard WordPress attachments. Deactivating or deleting LiteBeaverGenAI leaves saved images in the Media Library and published images in place. Deleting the plugin removes the API key saved in its settings. If you set the key in `wp-config.php`, remove it there separately.
+
+## Version and license
+
+Current source version **0.1.14**. See [the WordPress readme](readme.txt) for the full changelog.
+
+GPL-2.0-or-later.
