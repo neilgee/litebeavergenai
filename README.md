@@ -28,6 +28,16 @@ When the field or layer already contains a Media Library image, the plugin sends
 
 Choose an aspect ratio and click **Generate**. To keep variations for later, tick **Save to Media Library** on each one you want and click **Save selected**. To save and apply a single result immediately, click **Save & use image**. Save the module or row and publish the page to make the change live.
 
+### Screenshots
+
+| Photo module | Edit an existing photo |
+| --- | --- |
+| ![Generate with AI below the Media Library image in the Photo module](docs/screenshots/photo-module.png) | ![Describe the changes and Match current image controls in the Photo module](docs/screenshots/edit-current-image.png) |
+
+**Multiple Backgrounds photo layer**
+
+![Floating Photo layer palette showing Generate with AI in a row with Multiple Backgrounds selected](docs/screenshots/multiple-backgrounds.png)
+
 ## Save generated images as WebP
 
 Enable **Save generated images as WebP** under **Settings → LiteBeaverGenAI**. It’s off by default and applies to new generated images saved to the Media Library. If conversion fails, the original format is saved. For conversion of regular WordPress uploads, use [LiteWebP](https://github.com/neilgee/litewebp/releases/latest).
